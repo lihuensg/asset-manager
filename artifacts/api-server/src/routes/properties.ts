@@ -64,14 +64,16 @@ router.get("/properties/stats", async (_req, res): Promise<void> => {
   const [forRent] = await db.select({ count: sql<number>`count(*)::int` }).from(propertiesTable).where(and(eq(propertiesTable.active, true), eq(propertiesTable.operation, "alquiler")));
   const [totalAll] = await db.select({ count: sql<number>`count(*)::int` }).from(propertiesTable);
 
+  const foundedYear = 2020;
+  const yearsExperience = new Date().getFullYear() - foundedYear;
   const stats = {
     totalProperties: total?.count ?? 0,
     activeProperties: total?.count ?? 0,
     forSale: forSale?.count ?? 0,
     forRent: forRent?.count ?? 0,
-    yearsExperience: 15,
-    propertiesSold: Math.max((totalAll?.count ?? 0) + 120, 150),
-    happyClients: Math.max((totalAll?.count ?? 0) + 200, 230),
+    yearsExperience,
+    propertiesSold: totalAll?.count ?? 0,
+    happyClients: totalAll?.count ?? 0,
   };
   res.json(GetPropertyStatsResponse.parse(stats));
 });

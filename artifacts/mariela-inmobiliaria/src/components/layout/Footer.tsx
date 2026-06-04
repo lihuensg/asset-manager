@@ -14,7 +14,7 @@ export function Footer() {
               </div>
             </Link>
             <p className="text-primary-foreground/80 text-sm leading-relaxed mb-6">
-              Más de 15 años de trayectoria en Paraná brindando confianza, seguridad y profesionalismo en cada operación inmobiliaria.
+              Inmobiliaria familiar en Paraná, Entre Ríos. Compra, venta, alquiler y tasaciones con atención personalizada desde 2020.
             </p>
             <div className="flex gap-4">
               <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary-foreground/20 transition-colors">
@@ -64,7 +64,7 @@ export function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-primary-foreground/80 text-sm">
                 <MapPin className="w-5 h-5 shrink-0 mt-0.5" />
-                <span>San Martín 1234, Paraná,<br />Entre Ríos, Argentina</span>
+                <span>Paraná, Entre Ríos, Argentina</span>
               </li>
               <li className="flex items-center gap-3 text-primary-foreground/80 text-sm">
                 <Phone className="w-5 h-5 shrink-0" />

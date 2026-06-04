@@ -1,174 +1,149 @@
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
-import { Calculator, ClipboardCheck, Handshake, MapPin } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useToast } from "@/hooks/use-toast";
+import { Calculator, ClipboardCheck, MapPin, MessageCircle, CheckCircle2 } from "lucide-react";
+import { useEffect } from "react";
+import { motion } from "framer-motion";
+
+const WA_TASACION = "https://wa.me/5493436214375?text=Hola,%20quiero%20solicitar%20una%20tasación%20para%20mi%20propiedad.";
 
 export default function Valuations() {
-  const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
   useEffect(() => {
-    document.title = "Tasaciones | Mariela Martínez";
+    document.title = "Tasaciones | Mariela Martínez Negocios Inmobiliarios";
   }, []);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false);
-      toast({
-        title: "Solicitud enviada correctamente",
-        description: "Nos contactaremos a la brevedad para coordinar la tasación.",
-      });
-      (e.target as HTMLFormElement).reset();
-    }, 1500);
-  };
 
   return (
     <PageTransition>
-      {/* Hero Section */}
+      {/* Hero */}
       <section className="bg-primary text-primary-foreground py-20 lg:py-28">
         <div className="container mx-auto px-4 text-center max-w-4xl">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
-            Conocé el valor real de tu propiedad
-          </h1>
-          <p className="text-xl text-primary-foreground/80 font-light leading-relaxed mb-10">
-            Realizamos tasaciones profesionales, objetivas y fundamentadas en el mercado actual de Paraná. El primer paso para una operación exitosa es un precio correcto.
-          </p>
-        </div>
-      </section>
-
-      {/* Process Section */}
-      <section className="py-20 bg-background relative -mt-10">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="border-none shadow-xl bg-card">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <MapPin className="w-8 h-8 text-accent" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">1. Visita presencial</h3>
-                <p className="text-muted-foreground">
-                  Recorremos el inmueble para evaluar su estado, distribución, luminosidad y detalles constructivos que agregan valor.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-none shadow-xl bg-card">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Calculator className="w-8 h-8 text-accent" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">2. Análisis de mercado</h3>
-                <p className="text-muted-foreground">
-                  Comparamos con propiedades similares en la zona y analizamos las tendencias actuales de oferta y demanda.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-none shadow-xl bg-card">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <ClipboardCheck className="w-8 h-8 text-accent" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">3. Informe detallado</h3>
-                <p className="text-muted-foreground">
-                  Te entregamos un informe profesional con el valor sugerido de publicación y una estrategia de comercialización.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Form Section */}
-      <section className="py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto bg-card border rounded-3xl p-8 md:p-12 shadow-sm">
-            <div className="text-center mb-10">
-              <Handshake className="w-12 h-12 text-primary mx-auto mb-4" />
-              <h2 className="text-3xl font-bold text-primary mb-4">Solicitar Tasación</h2>
-              <p className="text-muted-foreground">
-                Completá el formulario y un asesor se pondrá en contacto para coordinar una visita.
-              </p>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Nombre y Apellido</Label>
-                  <Input id="name" required placeholder="Ej. Juan Pérez" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Teléfono</Label>
-                  <Input id="phone" type="tel" required placeholder="Ej. 343 1234567" />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" required placeholder="correo@ejemplo.com" />
-              </div>
-
-              <Separator className="my-8" />
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <Label htmlFor="type">Tipo de Propiedad</Label>
-                  <Select required>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Seleccionar..." />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="casa">Casa</SelectItem>
-                      <SelectItem value="departamento">Departamento</SelectItem>
-                      <SelectItem value="terreno">Terreno</SelectItem>
-                      <SelectItem value="local">Local Comercial</SelectItem>
-                      <SelectItem value="oficina">Oficina</SelectItem>
-                      <SelectItem value="campo">Campo</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="location">Ubicación (Barrio o Dirección)</Label>
-                  <Input id="location" required placeholder="Ej. Centro, Paraná" />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="comments">Comentarios adicionales</Label>
-                <Textarea 
-                  id="comments" 
-                  placeholder="Detalles importantes, disponibilidad para visitas, etc."
-                  className="min-h-[120px]"
-                />
-              </div>
-
-              <Button 
-                type="submit" 
-                size="lg" 
-                className="w-full h-14 text-lg font-bold bg-primary hover:bg-primary/90"
-                disabled={isSubmitting}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight"
+          >
+            ¿Querés saber cuánto vale tu propiedad?
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+            className="text-xl text-primary-foreground/80 font-light leading-relaxed mb-10"
+          >
+            Realizamos tasaciones gratuitas en Paraná, Oro Verde, San Benito, Colonia Avellaneda y localidades cercanas. Te asesoramos para que tomes la mejor decisión.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.25 }}
+          >
+            <a href={WA_TASACION} target="_blank" rel="noopener noreferrer">
+              <Button
+                size="lg"
+                className="h-14 px-10 text-lg font-bold bg-accent hover:bg-accent/90 text-accent-foreground"
+                data-testid="button-tasacion-hero"
               >
-                {isSubmitting ? "Enviando solicitud..." : "Enviar Solicitud"}
+                <MessageCircle className="w-6 h-6 mr-2" />
+                Solicitá tu tasación gratis
               </Button>
-            </form>
+            </a>
+            <p className="text-primary-foreground/60 text-sm mt-3">Por WhatsApp · Sin costo · Sin compromiso</p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="py-20 bg-background relative -mt-8">
+        <div className="container mx-auto px-4">
+          <h2 className="text-2xl font-bold text-primary text-center mb-12">Cómo funciona</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: MessageCircle,
+                step: "1",
+                title: "Nos contactás",
+                desc: "Escribinos por WhatsApp con los datos de tu propiedad y coordinamos una visita."
+              },
+              {
+                icon: MapPin,
+                step: "2",
+                title: "Visitamos la propiedad",
+                desc: "Recorremos el inmueble y evaluamos su estado, ubicación y características constructivas."
+              },
+              {
+                icon: Calculator,
+                step: "3",
+                title: "Análisis de mercado",
+                desc: "Comparamos con propiedades similares en la zona y te informamos el valor actual de mercado."
+              }
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+              >
+                <Card className="border-none shadow-lg bg-card">
+                  <CardContent className="p-8 text-center">
+                    <div className="w-14 h-14 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-5">
+                      <item.icon className="w-7 h-7 text-accent" />
+                    </div>
+                    <div className="text-xs font-bold tracking-widest text-accent uppercase mb-2">Paso {item.step}</div>
+                    <h3 className="text-xl font-bold mb-3">{item.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm">{item.desc}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
           </div>
+        </div>
+      </section>
+
+      {/* Why free / trust */}
+      <section className="py-20 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <ClipboardCheck className="w-12 h-12 text-primary mx-auto mb-4" />
+            <h2 className="text-2xl font-bold text-primary mb-4">¿Por qué es gratuita?</h2>
+            <p className="text-muted-foreground text-lg leading-relaxed">
+              Porque creemos que el primer paso para una buena operación es tener información real. No hay costos ni compromisos: si después decidís trabajar con nosotros, nos alegramos; si no, igual te fuiste con datos concretos.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
+            {[
+              "Sin costo",
+              "Sin compromiso",
+              "Con conocimiento local"
+            ].map((item, i) => (
+              <div key={i} className="flex items-center gap-3 bg-card border rounded-xl px-5 py-4">
+                <CheckCircle2 className="w-5 h-5 text-accent shrink-0" />
+                <span className="font-semibold text-foreground">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="py-24 bg-primary text-primary-foreground text-center">
+        <div className="container mx-auto px-4 max-w-2xl">
+          <h2 className="text-3xl font-bold mb-4">¿Listo para dar el primer paso?</h2>
+          <p className="text-primary-foreground/80 mb-8 text-lg">
+            Escribinos y coordinamos una visita a tu propiedad.
+          </p>
+          <a href={WA_TASACION} target="_blank" rel="noopener noreferrer">
+            <Button
+              size="lg"
+              className="h-14 px-10 text-lg font-bold bg-accent hover:bg-accent/90 text-accent-foreground"
+              data-testid="button-tasacion-bottom"
+            >
+              <MessageCircle className="w-6 h-6 mr-2" />
+              Solicitá tu tasación gratis
+            </Button>
+          </a>
         </div>
       </section>
     </PageTransition>
   );
-}
-
-// Temporary internal component until I add it globally
-function Separator({ className }: { className?: string }) {
-  return <div className={`h-px bg-border w-full ${className || ""}`} />;
 }
