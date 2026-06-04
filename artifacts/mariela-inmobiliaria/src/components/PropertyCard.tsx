@@ -36,7 +36,7 @@ export function PropertyCard({ property }: { property: Property }) {
             {property.operation}
           </Badge>
           {property.featured && (
-            <Badge className="bg-yellow-500 text-black hover:bg-yellow-600 font-semibold uppercase px-3 py-1">
+            <Badge className="bg-[#18b0e7] text-black hover:bg-yellow-600 font-semibold uppercase px-3 py-1">
               Destacado
             </Badge>
           )}
