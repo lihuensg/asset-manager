@@ -174,6 +174,8 @@ router.delete("/properties/:id", authMiddleware, async (req, res): Promise<void>
 function serializeProperty(row: typeof propertiesTable.$inferSelect) {
   return {
     ...row,
+    type: row.type.toLowerCase(),
+    operation: row.operation.toLowerCase(),
     photos: row.photos ?? [],
     createdAt: row.createdAt.toISOString(),
   };

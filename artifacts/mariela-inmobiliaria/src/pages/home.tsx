@@ -17,6 +17,7 @@ export default function HomePage() {
 
   const { data: featuredProperties, isLoading: isFeaturedLoading } = useGetFeaturedProperties();
   const { data: stats } = useGetPropertyStats();
+  const featuredList = Array.isArray(featuredProperties) ? featuredProperties : [];
 
   useEffect(() => {
     document.title = "Mariela Martínez | Negocios Inmobiliarios en Paraná";
@@ -148,9 +149,9 @@ export default function HomePage() {
                 <div key={i} className="h-[450px] bg-muted animate-pulse rounded-xl"></div>
               ))}
             </div>
-          ) : featuredProperties && featuredProperties.length > 0 ? (
+          ) : featuredList.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {featuredProperties.map((property, idx) => (
+              {featuredList.map((property, idx) => (
                 <motion.div
                   key={property.id}
                   initial={{ opacity: 0, y: 20 }}
