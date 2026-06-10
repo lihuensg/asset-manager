@@ -16,11 +16,17 @@ export default function PropertyDetail() {
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
 
   const { data: property, isLoading } = useGetProperty(id, { 
-    query: { enabled: !!id } 
+    query: { 
+      queryKey: ['property', id], 
+      enabled: !!id 
+  }
   });
   
   const { data: relatedProperties } = useGetRelatedProperties(id, {
-    query: { enabled: !!id }
+    query: { 
+      queryKey: ['property', id], 
+      enabled: !!id 
+  }
   });
 
   useEffect(() => {
