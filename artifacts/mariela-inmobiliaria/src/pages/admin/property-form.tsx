@@ -23,7 +23,10 @@ export default function PropertyForm() {
   const queryClient = useQueryClient();
 
   const { data: property, isLoading: isPropertyLoading } = useGetProperty(id, {
-    query: { enabled: isEditing }
+   query: { 
+      queryKey: ['property', id], // O la estructura de key que use tu proyecto
+      enabled: isEditing 
+  }
   });
 
   const createMutation = useCreateProperty();
